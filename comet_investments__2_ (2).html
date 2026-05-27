@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comet Investments LLC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--army:#4a5c3a;--army-dark:#2e3a22;--army-light:#6b7f5a;--black:#111111;--off-white:#f5f5f2;--white:#ffffff;--gray:#888;--border:rgba(0,0,0,0.12)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--white);color:var(--black);font-size:15px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:76px;background:var(--black);position:sticky;top:0;z-index:100}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:13px;letter-spacing:.03em;cursor:pointer;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-cta{background:var(--army);color:#fff;border:none;padding:8px 18px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit}
+.nav-cta:hover{background:var(--army-light)}
+.page{display:none}.page.active{display:block}
+.hero{background:var(--black);padding:80px 2rem 90px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:var(--army-dark);opacity:.4}
+.hero-eyebrow{display:inline-block;background:var(--army);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:2px;margin-bottom:1.5rem}
+.hero h1{color:#fff;font-size:42px;font-weight:500;line-height:1.15;max-width:600px;margin:0 auto 1.25rem;position:relative;z-index:1}
+.hero h1 span{color:var(--army-light)}
+.hero p{color:rgba(255,255,255,.6);font-size:16px;max-width:480px;margin:0 auto 2.5rem;line-height:1.7;position:relative;z-index:1}
+.hero-btns{display:flex;gap:12px;justify-content:center;position:relative;z-index:1}
+.btn-primary{background:var(--army);color:#fff;border:none;padding:12px 28px;border-radius:4px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:var(--army-light)}
+.btn-outline{background:transparent;color:#fff;border:.5px solid rgba(255,255,255,.3);padding:12px 28px;border-radius:4px;font-size:14px;cursor:pointer;font-family:inherit}
+.btn-outline:hover{border-color:rgba(255,255,255,.6)}
+.stats-bar{background:var(--army-dark);padding:1.5rem 2rem;display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{text-align:center;padding:.5rem}
+.stat-num{color:#fff;font-size:26px;font-weight:500}
+.stat-label{color:rgba(255,255,255,.5);font-size:12px;margin-top:2px;letter-spacing:.04em}
+.section{padding:64px 2rem}
+.section-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--army);font-weight:500;margin-bottom:.5rem}
+.section h2{font-size:28px;font-weight:500;margin-bottom:1rem}
+.section-sub{color:var(--gray);font-size:15px;max-width:480px;line-height:1.7;margin-bottom:2.5rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--border);border:.5px solid var(--border)}
+.feature-card{background:var(--white);padding:1.5rem 1.25rem}
+.feature-icon{width:40px;height:40px;background:var(--off-white);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:20px}
+.feature-card h3{font-size:15px;font-weight:500;margin-bottom:.5rem}
+.feature-card p{font-size:13px;color:var(--gray);line-height:1.6}
+.featured-listing{background:var(--off-white);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-top:2rem}
+.fl-img{background:var(--army-dark);min-height:220px;display:flex;align-items:center;justify-content:center;font-size:64px;color:rgba(255,255,255,.15);overflow:hidden}
+.fl-img img,.fl-img video{width:100%;height:100%;object-fit:cover}
+.fl-info{padding:2rem}
+.fl-badge{display:inline-block;background:var(--army);color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-bottom:1rem}
+.fl-info h3{font-size:20px;font-weight:500;margin-bottom:.5rem}
+.fl-info p{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:1.5rem}
+.fl-price{font-size:22px;font-weight:500;color:var(--army);margin-bottom:1.5rem}
+.fl-price span{font-size:14px;color:var(--gray);font-weight:400}
+.listings-header{background:var(--black);padding:48px 2rem 56px}
+.listings-header h1{color:#fff;font-size:32px;font-weight:500;margin-bottom:.5rem}
+.listings-header p{color:rgba(255,255,255,.5);font-size:14px}
+.listings-grid{padding:2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.listing-card{background:var(--white);border:.5px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color .2s}
+.listing-card:hover{border-color:var(--army-light)}
+.listing-media{height:160px;background:var(--army-dark);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.listing-media img,.listing-media video{width:100%;height:100%;object-fit:cover}
+.listing-media-placeholder{color:rgba(255,255,255,.2);font-size:40px}
+.listing-tag{position:absolute;top:10px;left:10px;background:var(--army);color:#fff;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+.avail-tag{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:3px 8px;border-radius:2px}
+.listing-info{padding:1rem}
+.listing-price{font-size:18px;font-weight:500;color:var(--army)}
+.listing-price span{font-size:12px;color:var(--gray);font-weight:400}
+.listing-name{font-size:14px;font-weight:500;margin:4px 0}
+.listing-loc{font-size:12px;color:var(--gray);margin-bottom:8px}
+.listing-details{display:flex;gap:12px;padding-top:10px;border-top:.5px solid var(--border);font-size:12px;color:var(--gray)}
+.listing-badges{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.badge{font-size:11px;padding:3px 8px;border-radius:3px;font-weight:500;letter-spacing:.02em}
+.badge-yes{background:#e8f0e3;color:var(--army-dark)}
+.badge-no{background:#f2f2f2;color:#999}
+.no-listings{padding:3rem 2rem;text-align:center;color:var(--gray);font-size:14px}
+.mgmt-header{background:var(--black);padding:48px 2rem 56px}
+.mgmt-header h1{color:#fff;font-size:32px;font-weight:500;margin-bottom:.5rem}
+.mgmt-header p{color:rgba(255,255,255,.5);font-size:14px}
+.mgmt-intro{padding:3rem 2rem 0;max-width:640px}
+.mgmt-intro p{font-size:15px;color:var(--gray);line-height:1.8}
+.mgmt-steps{padding:2.5rem 2rem 3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:.5px solid var(--border);margin:2rem 2rem 0}
+.mgmt-step{background:var(--white);padding:1.75rem 1.25rem}
+.step-num{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--army);text-transform:uppercase;margin-bottom:.75rem}
+.step-icon{width:40px;height:40px;background:var(--off-white);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:20px}
+.mgmt-step h3{font-size:15px;font-weight:500;margin-bottom:.5rem}
+.mgmt-step p{font-size:13px;color:var(--gray);line-height:1.6}
+.mgmt-owner{margin:2.5rem 2rem;background:var(--army-dark);border-radius:8px;padding:2.5rem;display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:center}
+.mgmt-owner-icon{font-size:56px;color:rgba(255,255,255,.2);text-align:center}
+.mgmt-owner-text h3{color:#fff;font-size:20px;font-weight:500;margin-bottom:.75rem}
+.mgmt-owner-text p{color:rgba(255,255,255,.6);font-size:14px;line-height:1.8;margin-bottom:1.5rem}
+.mgmt-owner-text button{background:var(--army-light);color:#fff;border:none;padding:10px 22px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit}
+.contact-header{background:var(--black);padding:48px 2rem 56px}
+.contact-header h1{color:#fff;font-size:32px;font-weight:500;margin-bottom:.5rem}
+.contact-header p{color:rgba(255,255,255,.5);font-size:14px}
+.contact-body{padding:3rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contact-info h3{font-size:18px;font-weight:500;margin-bottom:.75rem}
+.contact-info p{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:2rem}
+.contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:1.25rem}
+.contact-item-icon{width:36px;height:36px;background:var(--off-white);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.contact-item-text{font-size:13px}
+.contact-item-text strong{font-weight:500;display:block;margin-bottom:2px}
+.contact-item-text span{color:var(--gray)}
+.contact-form{background:var(--off-white);padding:2rem;border-radius:8px}
+.contact-form h3{font-size:16px;font-weight:500;margin-bottom:1.5rem}
+.form-row{margin-bottom:1rem}
+.form-row label{font-size:12px;font-weight:500;display:block;margin-bottom:6px;letter-spacing:.03em}
+.form-row input,.form-row select,.form-row textarea{width:100%;background:#fff;border:.5px solid var(--border);border-radius:4px;padding:9px 12px;font-size:14px;font-family:inherit;color:var(--black);outline:none}
+.form-row textarea{height:90px;resize:none}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--army)}
+.form-submit{width:100%;background:var(--army);color:#fff;border:none;padding:11px;border-radius:4px;font-size:14px;font-family:inherit;cursor:pointer;font-weight:500;margin-top:.5rem}
+.form-submit:hover{background:var(--army-light)}
+footer{background:var(--black);padding:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,.4);font-size:12px;text-decoration:none;cursor:pointer}
+.footer-links a:hover{color:rgba(255,255,255,.8)}
+.footer-copy{color:rgba(255,255,255,.3);font-size:12px;width:100%}
+#admin-panel{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;background:rgba(0,0,0,.75);overflow-y:auto}
+.admin-inner{background:#fff;max-width:820px;margin:2rem auto;border-radius:10px;overflow:hidden}
+.admin-header{background:var(--black);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.admin-header h2{color:#fff;font-size:16px;font-weight:500}
+.admin-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:22px;cursor:pointer;line-height:1}
+.admin-close:hover{color:#fff}
+.admin-body{padding:1.5rem}
+.admin-section-title{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--army);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:.5px solid var(--border)}
+.listing-item{background:var(--off-white);border-radius:6px;padding:.9rem 1rem;margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.listing-item-info{flex:1;min-width:0}
+.listing-item-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.listing-item-meta{font-size:12px;color:var(--gray);margin-top:2px}
+.listing-item-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-edit{background:var(--army);color:#fff;border:none;padding:6px 14px;border-radius:4px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn-delete{background:transparent;color:#c0392b;border:.5px solid #c0392b;padding:6px 14px;border-radius:4px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn-delete:hover{background:#c0392b;color:#fff}
+.add-form{background:var(--off-white);border-radius:8px;padding:1.25rem;margin-top:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.af-label{font-size:11px;font-weight:500;letter-spacing:.04em;display:block;margin-bottom:4px}
+.af-input{width:100%;background:#fff;border:.5px solid var(--border);border-radius:4px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--black);outline:none}
+.af-input:focus{border-color:var(--army)}
+.form-actions{display:flex;gap:8px;margin-top:1rem;justify-content:flex-end}
+.btn-save{background:var(--army);color:#fff;border:none;padding:9px 22px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:500}
+.btn-save:hover{background:var(--army-light)}
+.btn-cancel{background:transparent;color:var(--gray);border:.5px solid var(--border);padding:9px 22px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit}
+.admin-hint{font-size:12px;color:var(--gray);margin-top:1rem;line-height:1.5}
+.media-hint{font-size:11px;color:var(--gray);margin-top:3px;line-height:1.4}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <svg width="220" height="52" viewBox="0 0 260 52" aria-label="Comet Investments LLC">
+      <circle cx="26" cy="26" r="22" fill="#4a5c3a"/>
+      <circle cx="26" cy="26" r="14" fill="#2e3a22"/>
+      <line x1="4" y1="17" x2="-10" y2="10" stroke="#4a5c3a" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="2" y1="26" x2="-14" y2="26" stroke="#4a5c3a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="4" y1="35" x2="-10" y2="42" stroke="#4a5c3a" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="26" cy="26" r="5" fill="#fff"/>
+      <text x="58" y="21" font-family="system-ui,sans-serif" font-size="17" font-weight="500" letter-spacing="0.03em" fill="#fff">Comet Investments</text>
+      <text x="59" y="37" font-family="system-ui,sans-serif" font-size="9" font-weight="400" letter-spacing="0.18em" fill="#6b7f5a">LLC · REAL ESTATE &amp; RENTALS</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a onclick="showPage('listings')" id="nav-listings">Listings</a>
+    <a onclick="showPage('management')" id="nav-management">Our process</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <button class="nav-cta" onclick="showPage('contact')">Inquire</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow">Apartment Rentals</div>
+    <h1>Find Your Next <span>Home</span> With Comet Investments</h1>
+    <p>Premium apartment rentals across the region. Quality spaces, transparent leasing, and dedicated support.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('listings')">View listings</button>
+      <button class="btn-outline" onclick="showPage('contact')">Contact us</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">400+</div><div class="stat-label">Apartments</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Occupancy rate</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years experience</div></div>
+  </div>
+  <div class="section">
+    <div class="section-label">What we offer</div>
+    <h2>Built for residents, backed by experience</h2>
+    <p class="section-sub">We manage every apartment with care — from cozy studios to spacious multi-bedroom units.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🏢</div><h3>Apartment rentals</h3><p>Studios, 1BR, 2BR, 3BR, and 4BR units in well-maintained buildings with modern amenities.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎧</div><h3>Dedicated support</h3><p>Our team handles maintenance, questions, and lease needs quickly and professionally.</p></div>
+      <div class="feature-card"><div class="feature-icon">📄</div><h3>Simple leasing</h3><p>Transparent lease terms with no hidden fees. Straightforward from day one.</p></div>
+    </div>
+  </div>
+  <div class="section" style="background:var(--off-white);padding-top:48px;padding-bottom:48px">
+    <div class="section-label">Featured listing</div>
+    <h2>Now available</h2>
+    <div id="home-featured"></div>
+  </div>
+</div>
+
+<!-- LISTINGS -->
+<div class="page" id="page-listings">
+  <div class="listings-header"><h1>Available apartments</h1><p>Browse our current listings — updated regularly</p></div>
+  <div id="listings-grid" class="listings-grid"></div>
+</div>
+
+<!-- OUR PROCESS -->
+<div class="page" id="page-management">
+  <div class="mgmt-header"><h1>Our self-management process</h1><p>Owner-operated, hands-on, and always accessible</p></div>
+  <div class="mgmt-intro"><p>At Comet Investments LLC, every property is managed directly by the owner — no third-party companies, no middlemen. You deal with the decision-maker from day one. Faster responses, more personal service, and a landlord who genuinely cares.</p></div>
+  <div class="mgmt-steps">
+    <div class="mgmt-step"><div class="step-icon">✅</div><div class="step-num">Step 01</div><h3>Tenant screening</h3><p>The owner personally reviews every application — evaluating rental history, income, and references.</p></div>
+    <div class="mgmt-step"><div class="step-icon">📝</div><div class="step-num">Step 02</div><h3>Lease signing</h3><p>Leases handled directly with the owner. Clear, fair terms in plain language.</p></div>
+    <div class="mgmt-step"><div class="step-icon">🔧</div><div class="step-num">Step 03</div><h3>Maintenance &amp; repairs</h3><p>Requests go straight to the owner, who coordinates repairs with trusted local contractors.</p></div>
+    <div class="mgmt-step"><div class="step-icon">💵</div><div class="step-num">Step 04</div><h3>Rent collection</h3><p>Rent collected directly by the owner. No third-party portals or added fees.</p></div>
+  </div>
+  <div class="mgmt-owner">
+    <div class="mgmt-owner-icon">👤</div>
+    <div class="mgmt-owner-text">
+      <h3>You always deal with the owner directly</h3>
+      <p>Every call, repair request, and lease renewal is handled personally — a consistent point of contact you can actually reach.</p>
+      <button onclick="showPage('contact')">Get in touch</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-header"><h1>Get in touch</h1><p>We're here to help — reach out about a listing or any question</p></div>
+  <div class="contact-body">
+    <div class="contact-info">
+      <h3>Comet Investments LLC</h3>
+      <p>Available Monday through Friday to assist with rental inquiries, property viewings, and lease questions.</p>
+      <div class="contact-item"><div class="contact-item-icon">📞</div><div class="contact-item-text"><strong>Phone</strong><span>567-277-0490</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">✉️</div><div class="contact-item-text"><strong>Email</strong><span>cometinvestmentsllc@outlook.com</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">📍</div><div class="contact-item-text"><strong>Office</strong><span>505 West McMicken Avenue, Cincinnati OH 45214</span></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🕐</div><div class="contact-item-text"><strong>Hours</strong><span>Mon – Fri, 9am – 5pm</span></div></div>
+    </div>
+    <div class="contact-form">
+      <h3>Send us a message</h3>
+      <div class="form-row"><label>Full name</label><input type="text" placeholder="Jane Smith"/></div>
+      <div class="form-row"><label>Email address</label><input type="email" placeholder="jane@email.com"/></div>
+      <div class="form-row"><label>I'm interested in</label><select><option>Renting an apartment</option><option>General inquiry</option></select></div>
+      <div class="form-row"><label>Message</label><textarea placeholder="Tell us what you're looking for..."></textarea></div>
+      <button class="form-submit">Send message</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <svg width="200" height="52" viewBox="0 0 260 52" aria-label="Comet Investments LLC">
+    <circle cx="26" cy="26" r="22" fill="#4a5c3a"/>
+    <circle cx="26" cy="26" r="14" fill="#2e3a22"/>
+    <line x1="4" y1="17" x2="-10" y2="10" stroke="#4a5c3a" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="2" y1="26" x2="-14" y2="26" stroke="#4a5c3a" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="4" y1="35" x2="-10" y2="42" stroke="#4a5c3a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="26" cy="26" r="5" fill="#fff"/>
+    <text x="58" y="21" font-family="system-ui,sans-serif" font-size="17" font-weight="500" letter-spacing="0.03em" fill="#fff">Comet Investments</text>
+    <text x="59" y="37" font-family="system-ui,sans-serif" font-size="9" font-weight="400" letter-spacing="0.18em" fill="#6b7f5a">LLC · REAL ESTATE &amp; RENTALS</text>
+  </svg>
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('listings')">Listings</a>
+    <a onclick="showPage('management')">Our process</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Comet Investments LLC. All rights reserved.</div>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-inner">
+    <div class="admin-header">
+      <h2>⚙️ Listings Manager</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-section-title">Current Listings</div>
+      <div id="admin-listings-list"></div>
+      <div style="margin-top:1.5rem">
+        <div class="admin-section-title" id="form-section-title">Add New Listing</div>
+        <div class="add-form">
+          <div class="form-grid">
+            <div><label class="af-label">Address *</label><input class="af-input" id="af-name" placeholder="e.g. The Meridian 2BR"/></div>
+            <div><label class="af-label">Monthly rent ($) *</label><input class="af-input" id="af-price" type="number" placeholder="e.g. 1450"/></div>
+            <div><label class="af-label">Bedrooms</label><select class="af-input" id="af-beds"><option value="">Select...</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+            <div><label class="af-label">Bathrooms</label><select class="af-input" id="af-baths"><option value="">Select...</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3+</option></select></div>
+            <div><label class="af-label">Location</label><select class="af-input" id="af-address"><option value="">Select...</option><option value="Avondale">Avondale</option><option value="Price Hill">Price Hill</option><option value="Westwood">Westwood</option></select></div>
+            <div><label class="af-label">Available date</label><input class="af-input" type="date" id="af-date"/></div>
+            <div><label class="af-label">Utilities included?</label><select class="af-input" id="af-utilities"><option value="">Select...</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+            <div><label class="af-label">On a bus line?</label><select class="af-input" id="af-busline"><option value="">Select...</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+            <div><label class="af-label">Section 8 vouchers accepted?</label><select class="af-input" id="af-section8"><option value="">Select...</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+          </div>
+          <div style="margin-top:.75rem">
+            <label class="af-label">Photo URL(s)</label>
+            <input class="af-input" id="af-photo" placeholder="https://example.com/photo.jpg"/>
+            <div class="media-hint">Direct link to a photo (JPG, PNG, WebP). For multiple photos, separate URLs with commas — the first one displays.</div>
+          </div>
+          <div style="margin-top:.75rem">
+            <label class="af-label">Video URL (optional)</label>
+            <input class="af-input" id="af-video" placeholder="https://example.com/tour.mp4"/>
+            <div class="media-hint">Direct link to an MP4 video. If provided, the video plays in place of the photo on the listing card.</div>
+          </div>
+          <input type="hidden" id="af-edit-id" value=""/>
+          <div class="form-actions">
+            <button class="btn-cancel" onclick="resetForm()">Clear</button>
+            <button class="btn-save" onclick="saveListing()">Save listing</button>
+          </div>
+        </div>
+        <div class="admin-hint">💡 <strong>To open this panel:</strong> press <strong>Ctrl + Shift + A</strong> (Windows) or <strong>Cmd + Shift + A</strong> (Mac) from anywhere on the site.<br>Your listings are saved in the browser and will persist between visits.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var listings=JSON.parse(localStorage.getItem('comet_listings')||'[]');
+function save(){localStorage.setItem('comet_listings',JSON.stringify(listings));}
+function showPage(n){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
+  document.getElementById('page-'+n).classList.add('active');
+  document.getElementById('nav-'+n).classList.add('active');
+  window.scrollTo(0,0);
+  if(n==='listings')renderListings();
+  if(n==='home')renderFeatured();
+}
+function fmtDate(d){
+  if(!d)return'';
+  var p=d.split('-'),m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return'Available '+m[parseInt(p[1])-1]+' '+parseInt(p[2])+', '+p[0];
+}
+function mediaHTML(l){
+  if(l.video)return'<video src="'+l.video+'" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover"></video>';
+  if(l.photo){var f=l.photo.split(',')[0].trim();return'<img src="'+f+'" alt="'+l.name+'" style="width:100%;height:100%;object-fit:cover"/>';}
+  return'<div class="listing-media-placeholder">🏢</div>';
+}
+function renderListings(){
+  var g=document.getElementById('listings-grid');
+  if(!listings.length){g.innerHTML='<div class="no-listings">No listings yet. Press <strong>Ctrl+Shift+A</strong> to open the admin panel and add your first listing.</div>';return;}
+  g.innerHTML=listings.map(function(l){
+    return'<div class="listing-card">'+
+      '<div class="listing-media">'+mediaHTML(l)+'<div class="listing-tag">Apartment</div>'+(l.date?'<div class="avail-tag">'+fmtDate(l.date)+'</div>':'')+
+      '</div><div class="listing-info">'+
+      '<div class="listing-price">$'+Number(l.price).toLocaleString()+' <span>/mo</span></div>'+
+      '<div class="listing-name">'+l.name+'</div>'+
+      (l.address?'<div class="listing-loc">📍 '+l.address+'</div>':'')+
+      '<div class="listing-details">'+
+      (l.beds?'<span>🛏 '+(l.beds==='Studio'?'Studio':l.beds==='4+'?'4+ bed':l.beds+' bed')+'</span>':'')+
+      (l.baths?'<span>🚿 '+l.baths+' bath</span>':'')+
+      '</div>'+
+      '<div class="listing-badges">'+
+      (l.utilities==='yes'?'<span class="badge badge-yes">✔ Utilities included</span>':l.utilities==='no'?'<span class="badge badge-no">Utilities not included</span>':'')+
+      (l.busline==='yes'?'<span class="badge badge-yes">🚌 On bus line</span>':l.busline==='no'?'<span class="badge badge-no">Not on bus line</span>':'')+
+      (l.section8==='yes'?'<span class="badge badge-yes">✔ Section 8 accepted</span>':l.section8==='no'?'<span class="badge badge-no">No Section 8</span>':'')+
+      '</div></div></div>';
+  }).join('');
+}
+function renderFeatured(){
+  var el=document.getElementById('home-featured');
+  if(!listings.length){el.innerHTML='<p style="color:var(--gray);font-size:14px">No listings added yet.</p>';return;}
+  var l=listings[0];
+  el.innerHTML='<div class="featured-listing">'+
+    '<div class="fl-img">'+mediaHTML(l)+'</div>'+
+    '<div class="fl-info"><div class="fl-badge">Available now</div><h3>'+l.name+'</h3>'+
+    (l.address?'<p style="font-size:13px;color:var(--gray);margin-bottom:1rem">📍 '+l.address+'</p>':'')+
+    (l.date?'<p style="font-size:13px;color:var(--gray);margin-bottom:1rem">'+fmtDate(l.date)+'</p>':'')+
+    '<div class="fl-price">$'+Number(l.price).toLocaleString()+' <span>/ month</span></div>'+
+    '<button class="btn-primary" onclick="showPage(\'listings\')">Browse all listings</button></div></div>';
+}
+function renderAdminList(){
+  var el=document.getElementById('admin-listings-list');
+  if(!listings.length){el.innerHTML='<p style="color:var(--gray);font-size:13px;margin-bottom:1rem">No listings yet — add your first one below.</p>';return;}
+  el.innerHTML=listings.map(function(l,i){
+    return'<div class="listing-item">'+
+      '<div class="listing-item-info"><div class="listing-item-name">'+l.name+'</div>'+
+      '<div class="listing-item-meta">$'+Number(l.price).toLocaleString()+'/mo'+(l.address?' · '+l.address:'')+'</div></div>'+
+      '<div class="listing-item-actions">'+
+      '<button class="btn-edit" onclick="editListing('+i+')">Edit</button>'+
+      '<button class="btn-delete" onclick="deleteListing('+i+')">Delete</button>'+
+      '</div></div>';
+  }).join('');
+}
+function openAdmin(){document.getElementById('admin-panel').style.display='block';renderAdminList();}
+function closeAdmin(){document.getElementById('admin-panel').style.display='none';resetForm();}
+function resetForm(){
+  ['af-name','af-price','af-address','af-photo','af-video'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('af-beds').value='';
+  document.getElementById('af-baths').value='';
+  document.getElementById('af-date').value='';
+  document.getElementById('af-utilities').value='';
+  document.getElementById('af-busline').value='';
+  document.getElementById('af-section8').value='';
+  document.getElementById('af-edit-id').value='';
+  document.getElementById('form-section-title').textContent='Add New Listing';
+}
+function editListing(i){
+  var l=listings[i];
+  document.getElementById('af-name').value=l.name||'';
+  document.getElementById('af-price').value=l.price||'';
+  document.getElementById('af-beds').value=l.beds||'';
+  document.getElementById('af-baths').value=l.baths||'';
+  document.getElementById('af-address').value=l.address||'';
+  document.getElementById('af-date').value=l.date||'';
+  document.getElementById('af-photo').value=l.photo||'';
+  document.getElementById('af-video').value=l.video||'';
+  document.getElementById('af-utilities').value=l.utilities||'';
+  document.getElementById('af-busline').value=l.busline||'';
+  document.getElementById('af-section8').value=l.section8||'';
+  document.getElementById('af-edit-id').value=i;
+  document.getElementById('form-section-title').textContent='Edit Listing';
+  document.querySelector('.add-form').scrollIntoView({behavior:'smooth'});
+}
+function deleteListing(i){
+  if(confirm('Delete "'+listings[i].name+'"?')){
+    listings.splice(i,1);save();renderAdminList();renderListings();renderFeatured();
+  }
+}
+function saveListing(){
+  var name=document.getElementById('af-name').value.trim();
+  var price=document.getElementById('af-price').value.trim();
+  if(!name||!price){alert('Please enter at least a name and price.');return;}
+  var l={name:name,price:price,beds:document.getElementById('af-beds').value,baths:document.getElementById('af-baths').value,address:document.getElementById('af-address').value.trim(),date:document.getElementById('af-date').value,photo:document.getElementById('af-photo').value.trim(),video:document.getElementById('af-video').value.trim(),utilities:document.getElementById('af-utilities').value,busline:document.getElementById('af-busline').value,section8:document.getElementById('af-section8').value};
+  var eid=document.getElementById('af-edit-id').value;
+  if(eid!==''){listings[parseInt(eid)]=l;}else{listings.push(l);}
+  save();renderAdminList();renderListings();renderFeatured();resetForm();
+}
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key==='A'){e.preventDefault();var p=document.getElementById('admin-panel');if(p.style.display==='block'){closeAdmin();}else{openAdmin();}}
+  if(e.key==='Escape')closeAdmin();
+});
+renderListings();renderFeatured();
+</script>
+</body>
+</html>
